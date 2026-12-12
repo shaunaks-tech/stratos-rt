@@ -1,4 +1,4 @@
-# autosystem
+# stratos-rt
 
 A real-time embedded Linux (Yocto + `PREEMPT_RT`) flight and guidance software stack designed for SoC FPGAs, structured around a C++20 real-time daemon (`fgd`), lock-free SPSC telemetry handoff, and a SystemVerilog AXI4-Lite peripheral.
 
@@ -7,10 +7,10 @@ Starts on **host Linux** and **QEMU ARM64**, with the FPGA BSP cleanly swappable
 ## Repository Layout
 
 ```text
-autosystem/
+stratos-rt/
 ├── fsw/                 # C++20 on-device flight & guidance daemon (fgd) + unit test stubs
 ├── hw/                  # SystemVerilog RTL stub (AXI4-Lite register block), sim, constraints
-├── yocto/               # Custom Yocto layer (meta-autosystem) + kas build manifests
+├── yocto/               # Custom Yocto layer (meta-stratos-rt) + kas build manifests
 └── docs/                # Architecture notes and real-time Linux systems primer
 ```
 
