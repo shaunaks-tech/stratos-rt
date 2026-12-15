@@ -1,0 +1,32 @@
+# Build directories
+build/
+out/
+
+# Yocto Project build artifacts
+yocto/build/
+yocto/layers/
+yocto/downloads/
+yocto/sstate-cache/
+*.wic
+*.wic.bmap
+*.ext4
+*.cpio.gz
+
+# FPGA / HDL build & simulation outputs
+hw/sim/obj_dir/
+hw/sim/*.vcd
+hw/sim/*.fst
+hw/sim/*.vvp
+*.bit
+*.bin
+*.xsa
+*.sof
+*.rbf
+
+# IDE / editor files
+.vscode/
+.idea/
+.cache/
+compile_commands.json
+*.swp
+*~

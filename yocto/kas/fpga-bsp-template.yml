@@ -1,0 +1,38 @@
+# Template for swapping in a real SoC FPGA BSP once hardware is selected.
+# Copy this file (e.g., zynqmp-kr260.yml or cyclone5-de10nano.yml) and uncomment
+# the matching vendor BSP section.
+header:
+  version: 14
+  includes:
+    - base.yml
+
+# --- Option A: AMD/Xilinx Zynq-7000 or Zynq UltraScale+ MPSoC ---
+# machine: zynqmp-generic  # or zcu102-zynqmp, k26-smk-kv, zedboard-zynq7, etc.
+# repos:
+#   meta-xilinx:
+#     url: https://github.com/Xilinx/meta-xilinx.git
+#     branch: scarthgap
+#     path: yocto/layers/meta-xilinx
+#     layers:
+#       meta-xilinx-core:
+#       meta-xilinx-bsp:
+#       meta-xilinx-standalone:
+#
+# local_conf_header:
+#   xilinx: |
+#     # Vendor kernel + PREEMPT_RT fragment or meta-xilinx RT kernel config
+#     PREFERRED_PROVIDER_virtual/kernel = "linux-xlnx"
+
+# --- Option B: Intel/Altera SoC FPGA (Cyclone V / Arria 10 / Agilex) ---
+# machine: cyclone5
+# repos:
+#   meta-intel-fpga:
+#     url: https://git.yoctoproject.org/meta-intel-fpga
+#     branch: scarthgap
+#     path: yocto/layers/meta-intel-fpga
+#     layers:
+#       .:
+#
+# local_conf_header:
+#   intel_fpga: |
+#     PREFERRED_PROVIDER_virtual/kernel = "linux-socfpga-lts"

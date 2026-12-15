@@ -1,0 +1,33 @@
+<h1 id="stratos-rt">stratos-rt</h1>
+<p>A real-time embedded Linux (Yocto + <code>PREEMPT_RT</code>) flight
+and guidance software stack designed for SoC FPGAs, structured around a
+C++20 real-time daemon (<code>fgd</code>), lock-free SPSC telemetry
+handoff, and a SystemVerilog AXI4-Lite peripheral.</p>
+<p>Starts on <strong>host Linux</strong> and <strong>QEMU
+ARM64</strong>, with the FPGA BSP cleanly swappable once target hardware
+is selected.</p>
+<h2 id="repository-layout">Repository Layout</h2>
+<pre class="text"><code>stratos-rt/
+├── fsw/                 # C++20 on-device flight &amp; guidance daemon (fgd) + unit test stubs
+├── hw/                  # SystemVerilog RTL stub (AXI4-Lite register block), sim, constraints
+├── yocto/               # Custom Yocto layer (meta-stratos-rt) + kas build manifests
+└── docs/                # Architecture notes and real-time Linux systems primer</code></pre>
+<h2 id="quick-start-host-linux">Quick Start (Host Linux)</h2>
+<p>Configure, build, and run tests using CMake presets:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--preset</span> host-debug</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--build</span> <span class="at">--preset</span> host-debug</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ctest</span> <span class="at">--preset</span> host-debug</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./build/host-debug/fsw/fgd</span></span></code></pre></div>
+<h2 id="building-the-real-time-yocto-image-qemu-arm64">Building the
+Real-Time Yocto Image (QEMU ARM64)</h2>
+<p>See <a href="yocto/README.md">yocto/README.md</a> for
+<code>kas</code> + QEMU instructions and how to swap in an AMD/Xilinx or
+Intel/Altera FPGA BSP layer later.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="docs/architecture.md">docs/architecture.md</a> — System
+data flow, RT Linux concepts, and milestone roadmap.</li>
+<li><a href="hw/README.md">hw/README.md</a> — How the SystemVerilog
+AXI4-Lite RTL connects to Linux userspace via UIO.</li>
+</ul>

@@ -1,0 +1,12 @@
+header:
+  version: 14
+  includes:
+    - base.yml
+
+machine: qemuarm64
+
+local_conf_header:
+  qemu: |
+    # Give QEMU multiple virtual CPUs so RT core pinning and SPSC handoff can be tested
+    QB_SMP = "-smp 4"
+    QB_MEM = "-m 1024"

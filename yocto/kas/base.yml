@@ -1,0 +1,32 @@
+header:
+  version: 14
+
+distro: stratos-rt
+target:
+  - stratos-rt-image
+
+repos:
+  stratos-rt:
+    layers:
+      yocto/meta-stratos-rt:
+
+  poky:
+    url: https://git.yoctoproject.org/poky
+    branch: scarthgap
+    path: yocto/layers/poky
+    layers:
+      meta:
+      meta-poky:
+      meta-yocto-bsp:
+
+local_conf_header:
+  base: |
+    CONF_VERSION = "2"
+    PACKAGE_CLASSES = "package_rpm"
+    DL_DIR = "${TOPDIR}/../downloads"
+    SSTATE_DIR = "${TOPDIR}/../sstate-cache"
+
+    # Build stratos-rt-fsw directly from this repository during local development.
+    # Remove these two lines when switching stratos-rt-fsw to a pinned git SRC_URI.
+    INHERIT += "externalsrc"
+    EXTERNALSRC:pn-stratos-rt-fsw = "${TOPDIR}/../.."
