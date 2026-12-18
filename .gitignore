@@ -28,5 +28,6 @@ hw/sim/*.vvp
 .idea/
 .cache/
 compile_commands.json
+nvim.log
 *.swp
 *~

@@ -47,6 +47,14 @@ This document bridges embedded/HDL intuition with Linux real-time systems progra
    - `memory_order_release` on store paired with `memory_order_acquire` on load guarantees the consumer observes the complete `TelemetryFrame` payload without needing heavy full fences or mutexes.
    - If the buffer fills up, the producer increments `dropped_count_` and moves on — never blocking.
 
+## Host Portability Boundary (Linux RT vs. macOS Dev)
+
+`stratos-rt` targets embedded `PREEMPT_RT` Linux, so real-time OS primitives (`mlockall`, `SCHED_FIFO`, `clock_nanosleep` with `TIMER_ABSTIME`, `pthread_setaffinity_np`) are Linux-specific. To keep daily C++20 iteration fast on macOS without compromising the target runtime:
+
+- Keep all platform-specific RT syscalls isolated inside `fsw/src/rt/rt_utils.cpp` behind `#if defined(__linux__)` / `#elif defined(__APPLE__)`.
+- On macOS host builds, `rt_utils` provides non-RT development fallbacks (monotonic `std::this_thread::sleep_until` and logged no-ops for memory locking / CPU pinning), while `TelemetryFrame`, `SpscRingBuffer`, `GuidanceController`, and `SimFpgaBridge` remain 100% portable C++20.
+- Full RT behavior (`SCHED_FIFO`, `mlockall`, `systemd`, `cyclictest`, and Yocto builds) is validated on Linux (or an ARM64 Linux VM on Apple Silicon).
+
 ## Suggested Next Milestones
 
 1. **Host iteration**: Expand `GuidanceController` (e.g., 6-DoF state, EKF/estimator, mode state machine) and add unit tests under `fsw/tests/`.
